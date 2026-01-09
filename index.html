@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificación de Aprendizajes - 4° Primaria | Colegio Escolaris</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
+            color: #244b5a;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #244b5a 0%, #db6015 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .header-info {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .header-info div {
+            text-align: left;
+        }
+
+        .header-info strong {
+            color: #f7be00;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            background: linear-gradient(90deg, #244b5a 0%, #db6015 100%);
+            color: white;
+            padding: 20px 30px;
+            margin: 40px 0 20px 0;
+            border-radius: 8px;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .planificacion-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #244b5a;
+        }
+
+        .planificacion-table thead {
+            background: linear-gradient(90deg, #244b5a 0%, #db6015 100%);
+            color: white;
+        }
+
+        .planificacion-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            border: 2px solid #244b5a;
+            font-size: 0.95em;
+        }
+
+        .planificacion-table td {
+            padding: 15px;
+            border: 1px solid #d0d0d0;
+            vertical-align: top;
+        }
+
+        .planificacion-table tbody tr:nth-child(odd) {
+            background: #f9f9f9;
+        }
+
+        .planificacion-table tbody tr:nth-child(even) {
+            background: #f0f8ff;
+        }
+
+        .planificacion-table tbody tr:hover {
+            background: #e8f4ff;
+        }
+
+        .leccion-num {
+            background: #db6015;
+            color: white;
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 4px;
+            text-align: center;
+            min-width: 50px;
+            display: inline-block;
+        }
+
+        .duracion {
+            color: #244b5a;
+            font-weight: 500;
+        }
+
+        .competencia-cell {
+            color: #993921;
+            font-weight: 500;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .indicador-cell {
+            color: #db6015;
+            font-weight: 500;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .contenido-cell {
+            color: #444;
+            font-size: 0.92em;
+            line-height: 1.7;
+        }
+
+        .contenido-list-table {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .contenido-list-table li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .contenido-list-table li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #f7be00;
+            font-weight: bold;
+        }
+
+        .puntaje-cell {
+            background: #f7be00;
+            color: #244b5a;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .actividades-section {
+            background: white;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .actividades-title {
+            background: linear-gradient(90deg, #993921 0%, #db6015 100%);
+            color: white;
+            padding: 20px 30px;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .actividades-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 2px solid #244b5a;
+        }
+
+        .actividades-table th {
+            background: #f7be00;
+            color: #244b5a;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            border: 2px solid #244b5a;
+        }
+
+        .actividades-table td {
+            padding: 15px;
+            border: 1px solid #d0d0d0;
+        }
+
+        .actividades-table tbody tr:nth-child(odd) {
+            background: #f9f9f9;
+        }
+
+        .actividades-table tbody tr:nth-child(even) {
+            background: #f0f8ff;
+        }
+
+        .rubricas-section {
+            background: white;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .rubrica {
+            margin-bottom: 40px;
+            border: 2px solid #244b5a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .rubrica-title {
+            background: linear-gradient(90deg, #244b5a 0%, #f7be00 100%);
+            color: white;
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .rubrica-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .rubrica-table th {
+            background: #244b5a;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+            border: 1px solid #244b5a;
+            font-size: 0.95em;
+        }
+
+        .rubrica-table td {
+            padding: 12px;
+            border: 1px solid #d0d0d0;
+            font-size: 0.92em;
+        }
+
+        .rubrica-table tbody tr:nth-child(odd) {
+            background: #f0f8ff;
+        }
+
+        .rubrica-table tbody tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .criterio-name {
+            background: #f7be00;
+            color: #244b5a;
+            font-weight: bold;
+            width: 25%;
+        }
+
+        .one-point {
+            background: #e8f5e9;
+        }
+
+        .zero-point {
+            background: #ffebee;
+        }
+
+        .rubricas-content {
+            padding: 20px;
+        }
+
+        .rubricas-header {
+            background: linear-gradient(90deg, #244b5a 0%, #db6015 100%);
+            color: white;
+            padding: 20px 30px;
+        }
+
+        .rubricas-header h2 {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #244b5a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 0.95em;
+        }
+
+        .page-break {
+            page-break-after: always;
+            margin: 40px 0;
+            border-top: 3px dashed #db6015;
+            padding-top: 40px;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .page-break {
+                page-break-after: always;
+            }
+
+            header {
+                margin: -20px -20px 0 -20px;
+            }
+
+            .container {
+                margin: 30px auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .header-info {
+                grid-template-columns: 1fr;
+            }
+
+            .planificacion-table,
+            .actividades-table,
+            .rubrica-table {
+                font-size: 0.85em;
+            }
+
+            .planificacion-table th,
+            .planificacion-table td,
+            .actividades-table th,
+            .actividades-table td,
+            .rubrica-table th,
+            .rubrica-table td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 PLANIFICACIÓN DE LOS APRENDIZAJES</h1>
+        <p>Colegio Escolaris Internacional</p>
+        <div class="header-info">
+            <div>
+                <strong>Centro Educativo:</strong>
+                <span>Colegio Escolaris Internacional</span>
+            </div>
+            <div>
+                <strong>Nivel Educativo:</strong>
+                <span>Primario</span>
+            </div>
+            <div>
+                <strong>Grado/Etapa:</strong>
+                <span>4° Primaria</span>
+            </div>
+            <div>
+                <strong>Área/Subárea/Asignatura:</strong>
+                <span>Ciencias Naturales y Tecnología</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="section-title">📋 Planificación General de Lecciones</div>
+
+        <table class="planificacion-table">
+            <thead>
+                <tr>
+                    <th style="width: 8%;">Lección</th>
+                    <th style="width: 8%;">Duración</th>
+                    <th style="width: 22%;">Competencia</th>
+                    <th style="width: 20%;">Indicador de Logro</th>
+                    <th style="width: 38%;">Contenido</th>
+                    <th style="width: 4%;">%</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- LECCIÓN 1 -->
+                <tr>
+                    <td><span class="leccion-num">1</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">1. Explica las teorías del origen de la vida, las características de los seres vivos y las funciones de la célula en la organización de los sistemas de vida desde la ciencia y la diversidad cultural.</td>
+                    <td class="indicador-cell">1.1. Describe las similitudes y diferencias entre las diversas teorías sobre el origen de la vida.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Diferenciación entre creacionismo y espontaneísmo</li>
+                            <li>Explicación del origen de la vida desde la teoría evolucionista</li>
+                            <li>Ejemplificación de las características físicas de los primeros seres vivos</li>
+                            <li>Establecimiento de la diferencia entre adaptación y mutación</li>
+                            <li>Categorización de las Eras Geológicas</li>
+                            <li>Identificación de seres vivos con adaptaciones y mutaciones</li>
+                            <li>Descripción del sistema solar y espacio exterior</li>
+                            <li>Características de los planetas</li>
+                            <li>Identificación del suelo como parte vital</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 2 -->
+                <tr>
+                    <td><span class="leccion-num">2</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">1. Explica las teorías del origen de la vida, las características de los seres vivos y las funciones de la célula en la organización de los sistemas de vida desde la ciencia y la diversidad cultural.</td>
+                    <td class="indicador-cell">1.2. Describe la estructura celular y su función.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Descripción de la célula como unidad estructural y funcional</li>
+                            <li>Diferenciación entre pared y membrana celulares</li>
+                            <li>Distinción entre tipos de membrana: permeable, semipermeable, impermeable</li>
+                            <li>Ilustración de funciones celulares y vitales</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 3 -->
+                <tr>
+                    <td><span class="leccion-num">3</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">1. Explica las teorías del origen de la vida, las características de los seres vivos y las funciones de la célula en la organización de los sistemas de vida desde la ciencia y la diversidad cultural.</td>
+                    <td class="indicador-cell">1.3. Describe las características de los seres vivos explicando la estructura y función de órganos y sistemas.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Descripción de la anatomía de las aves</li>
+                            <li>Descripción de la anatomía de los peces</li>
+                            <li>Descripción de la anatomía de los insectos</li>
+                            <li>Diferenciación entre insecto y araña</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 4 -->
+                <tr>
+                    <td><span class="leccion-num">4</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">1. Explica las teorías del origen de la vida, las características de los seres vivos y las funciones de la célula en la organización de los sistemas de vida desde la ciencia y la diversidad cultural.</td>
+                    <td class="indicador-cell">1.4. Describe los hechos científicos y los relaciona con su contexto natural y social.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Ilustración de aportes científicos en el bienestar familiar</li>
+                            <li>Descripción de aportes científicos en la escuela</li>
+                            <li>Descripción de aportes científicos en la comunidad</li>
+                            <li>Descripción de aportes científicos en el país</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 5 -->
+                <tr>
+                    <td><span class="leccion-num">5</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">2. Diferencia entre las estructuras y las funciones de órganos y sistemas de los seres vivos.</td>
+                    <td class="indicador-cell">2.1. Establece relaciones de similitud o diferencia entre las características de los seres vivos.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Organización de seres vivos por locomoción</li>
+                            <li>Diferenciación entre tipos de alas</li>
+                            <li>Diferenciación entre boca, trompa, pico y hocico</li>
+                            <li>Organización por número de patas</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 6 -->
+                <tr>
+                    <td><span class="leccion-num">6</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">2. Diferencia entre las estructuras y las funciones de órganos y sistemas de los seres vivos.</td>
+                    <td class="indicador-cell">2.2. Establece similitud entre las funciones de los diversos órganos y sistemas.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Identificación entre sistema digestivo y respiratorio</li>
+                            <li>Ejemplificación de relación digestivo-circulatorio</li>
+                            <li>Demostración de relación nervioso-respiratorio</li>
+                            <li>Reconstrucción de seres humanos a partir de sistemas</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 7 -->
+                <tr>
+                    <td><span class="leccion-num">7</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">2. Diferencia entre las estructuras y las funciones de órganos y sistemas de los seres vivos.</td>
+                    <td class="indicador-cell">2.3. Describe la estructura y funcionamiento de los sistemas digestivo, respiratorio, circulatorio, endocrino y nervioso.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Comparación de sistema digestivo en diferentes animales</li>
+                            <li>Establecimiento de diferencias en sistema respiratorio</li>
+                            <li>Establecimiento de diferencias en sistemas nervioso y endocrino</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 8 -->
+                <tr>
+                    <td><span class="leccion-num">8</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">2. Diferencia entre las estructuras y las funciones de órganos y sistemas de los seres vivos.</td>
+                    <td class="indicador-cell">2.4 y 2.5. Explica la nutrición como proceso fundamental y define la relación entre nutrición y digestión.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Identificación de estructuras del aparato digestivo</li>
+                            <li>Diferenciación entre bolo alimenticio, quilo y quimo</li>
+                            <li>Funciones de órganos del aparato digestivo</li>
+                            <li>Absorción de nutrientes y eliminación de desechos</li>
+                            <li>Diferenciación entre nutrición y desnutrición</li>
+                            <li>Descripción del proceso físico de digestión</li>
+                            <li>Conductas y hábitos para buena digestión</li>
+                            <li>Relación entre digestión, asimilación y excreción</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 9 -->
+                <tr>
+                    <td><span class="leccion-num">9</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">3. Identifica su sexualidad y las manifestaciones físicas y sociales de su desarrollo.</td>
+                    <td class="indicador-cell">3.1. Explica los factores de crecimiento y desarrollo de los seres vivos.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Relación entre nutrición y crecimiento físico</li>
+                            <li>Descripción de patrones de crecimiento</li>
+                            <li>Relación entre crecimiento y desarrollo</li>
+                            <li>Factores que contribuyen al crecimiento corporal</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 10 -->
+                <tr>
+                    <td><span class="leccion-num">10</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">3. Identifica su sexualidad y las manifestaciones físicas y sociales de su desarrollo.</td>
+                    <td class="indicador-cell">3.2 y 3.3. Establece similitudes y diferencias entre crecimiento y desarrollo; respeta las diferencias individuales.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Diferenciación entre desarrollo corporal femenino y masculino</li>
+                            <li>Función de los huesos en el crecimiento</li>
+                            <li>Diferenciación entre ritmos de crecimiento</li>
+                            <li>Demostración de equidad y complementariedad</li>
+                            <li>Utilización de auto y heteroestima</li>
+                            <li>Valoración del ser humano con sus diferencias</li>
+                            <li>Factores de diferencias sociales</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 11 -->
+                <tr>
+                    <td><span class="leccion-num">11</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">3. Identifica su sexualidad y las manifestaciones físicas y sociales de su desarrollo.</td>
+                    <td class="indicador-cell">3.4. Identifica el VIH-SIDA como una infección de transmisión sexual.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Ubicación de lugares proclives al contagio</li>
+                            <li>Definición de infección de transmisión sexual</li>
+                            <li>Enumeración de infecciones de transmisión sexual</li>
+                            <li>Comparación entre ITS y enfermedades venéreas</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 12 -->
+                <tr>
+                    <td><span class="leccion-num">12</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">4. Establece la relación entre vida saludable, prevención en el consumo de drogas y violencia intrafamiliar.</td>
+                    <td class="indicador-cell">4.1. Identifica prácticas para una vida saludable.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Relación entre ejercicio al aire libre y sus beneficios</li>
+                            <li>Relación entre nutrición y buen funcionamiento corporal</li>
+                            <li>Actividades para la "higiene mental"</li>
+                            <li>Relación entre salud física y mental</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 13 -->
+                <tr>
+                    <td><span class="leccion-num">13</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">4. Establece la relación entre vida saludable, prevención en el consumo de drogas y violencia intrafamiliar.</td>
+                    <td class="indicador-cell">4.2 y 4.3. Reconoce consecuencias del consumo de drogas; identifica factores de riesgo y protección.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Identificación de productos como droga</li>
+                            <li>Daños de componentes químicos del tabaco</li>
+                            <li>Órganos dañados por alcohol</li>
+                            <li>Daño a la familia</li>
+                            <li>Conductas de consumidores de drogas</li>
+                            <li>Diferencia entre vicio y dependencia</li>
+                            <li>Campañas educativas</li>
+                            <li>Relación consumo-tenencia-tráfico como actos delictivos</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 14 -->
+                <tr>
+                    <td><span class="leccion-num">14</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">4. Establece la relación entre vida saludable, prevención en el consumo de drogas y violencia intrafamiliar.</td>
+                    <td class="indicador-cell">4.4. Opina sobre las consecuencias sociales de la violencia intrafamiliar.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Diferenciación entre corrección y agresión física</li>
+                            <li>Identificación de conductas que generan violencia</li>
+                            <li>Distinción entre formas de agresión</li>
+                            <li>Instituciones de protección</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 15 -->
+                <tr>
+                    <td><span class="leccion-num">15</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">5. Identifica las prácticas alimentarias y de salud que le permiten la prevención de enfermedades.</td>
+                    <td class="indicador-cell">5.1. Practica hábitos alimentarios que favorecen la prevención de enfermedades.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Beneficios del consumo de sal y daños del consumo desmedido</li>
+                            <li>Relación entre nutrición y descanso físico</li>
+                            <li>Consumo de alimentos en buen estado</li>
+                            <li>Condiciones de ambientes saludables</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 16 -->
+                <tr>
+                    <td><span class="leccion-num">16</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">5. Identifica las prácticas alimentarias y de salud que le permiten la prevención de enfermedades.</td>
+                    <td class="indicador-cell">5.2. Explica qué es una dieta balanceada y la relaciona con la salud.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Distinción de alimentos según etapas de desarrollo</li>
+                            <li>Diferenciación entre ingestión y digestión</li>
+                            <li>Distinción entre comer, alimentarse y nutrirse</li>
+                            <li>Importancia de alimentos en cada comida</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 17 -->
+                <tr>
+                    <td><span class="leccion-num">17</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">5. Identifica las prácticas alimentarias y de salud que le permiten la prevención de enfermedades.</td>
+                    <td class="indicador-cell">5.3. Valora la vacunación como una forma para evitar enfermedades.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Identificación de vacunas según edad</li>
+                            <li>Importancia de vacunación de animales</li>
+                            <li>Relación entre costo de vacuna y curación</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 18 -->
+                <tr>
+                    <td><span class="leccion-num">18</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">5. Identifica las prácticas alimentarias y de salud que le permiten la prevención de enfermedades.</td>
+                    <td class="indicador-cell">5.4. Identifica técnicas para la conservación de alimentos.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Formas de higienizar alimentos</li>
+                            <li>Técnicas en casa para conservar alimentos</li>
+                            <li>Formas industriales de preservación</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 19 -->
+                <tr>
+                    <td><span class="leccion-num">19</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">5. Identifica las prácticas alimentarias y de salud que le permiten la prevención de enfermedades.</td>
+                    <td class="indicador-cell">5.6. Practica medidas para erradicar parásitos transmisores de enfermedades.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Diferenciación entre endo y ecto parásito</li>
+                            <li>Identificación de principales parásitos</li>
+                            <li>Formas de transmisión de parásitos</li>
+                            <li>Cómo parásitos transmiten enfermedades</li>
+                            <li>Prácticas de higiene para prevención</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 20 -->
+                <tr>
+                    <td><span class="leccion-num">20</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">6. Participa en actividades que promueven el rescate, conocimiento, protección, conservación y uso racional de los recursos naturales.</td>
+                    <td class="indicador-cell">6.1. Promueve el derecho a un ambiente sano y de seguridad comunitaria.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Ubicación de recursos naturales en su entorno</li>
+                            <li>Descripción de beneficios de recursos naturales</li>
+                            <li>Participación en campañas de limpieza</li>
+                            <li>Relación entre entorno sano y calidad de vida</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">4</td>
+                </tr>
+
+                <!-- LECCIÓN 21 -->
+                <tr>
+                    <td><span class="leccion-num">21</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">6. Participa en actividades que promueven el rescate, conocimiento, protección, conservación y uso racional de los recursos naturales.</td>
+                    <td class="indicador-cell">6.2. Describe la importancia del agua para los seres vivos.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Descripción de importancia del agua en vida animal, vegetal y humana</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">5</td>
+                </tr>
+
+                <!-- LECCIÓN 22 -->
+                <tr>
+                    <td><span class="leccion-num">22</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">6. Participa en actividades que promueven el rescate, conocimiento, protección, conservación y uso racional de los recursos naturales.</td>
+                    <td class="indicador-cell">6.3 y 6.4. Explica importancia de ecosistemas; identifica elementos nocivos para el entorno.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Relación entre deterioro de recursos y extinción</li>
+                            <li>Beneficios de reservas naturales</li>
+                            <li>Importancia de reforestación</li>
+                            <li>Áreas verdes y calidad de vida</li>
+                            <li>Efectos de basureros</li>
+                            <li>Efecto de aguas residuales</li>
+                            <li>Impacto del humo</li>
+                            <li>Quema de pirotécnicos</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">5</td>
+                </tr>
+
+                <!-- LECCIÓN 23 -->
+                <tr>
+                    <td><span class="leccion-num">23</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">7. Explica la relación entre materia y energía y su utilidad para el ser humano.</td>
+                    <td class="indicador-cell">7.1, 7.2 y 7.3. Relaciona movimiento con energía; identifica fuentes de energía; relaciona energía y trabajo.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Descripción de tipos de energía</li>
+                            <li>Energía cinética y potencial</li>
+                            <li>Origen del movimiento</li>
+                            <li>Energía y máquinas</li>
+                            <li>Fuentes naturales y artificiales</li>
+                            <li>Obtención de energía por medios artificiales</li>
+                            <li>Forma natural-artificial de obtener energía</li>
+                            <li>Ventajas y desventajas</li>
+                            <li>Palancas y multiplicación de energía</li>
+                            <li>Fuentes alimenticias</li>
+                            <li>Liberación de energía y calor</li>
+                            <li>Energía en la industria</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">5</td>
+                </tr>
+
+                <!-- LECCIÓN 24 -->
+                <tr>
+                    <td><span class="leccion-num">24</span></td>
+                    <td class="duracion">1 semana</td>
+                    <td class="competencia-cell">7. Explica la relación entre materia y energía y su utilidad para el ser humano.</td>
+                    <td class="indicador-cell">7.4 y 7.5. Explica estructura y función del átomo; opina sobre necesidad de energía para la vida.</td>
+                    <td class="contenido-cell">
+                        <ul class="contenido-list-table">
+                            <li>Explicación de partes externas del átomo</li>
+                            <li>Tecnología para elaborar modelos de átomos</li>
+                            <li>Causa de carga eléctrica neutra</li>
+                            <li>Importancia en formación de moléculas</li>
+                            <li>Uso de energía en el hogar</li>
+                            <li>Uso de energía en escuela y comunidad</li>
+                            <li>Relación energía con gravedad</li>
+                            <li>Energía y progreso comunitario</li>
+                        </ul>
+                    </td>
+                    <td class="puntaje-cell">5</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- COMPETENCIA 8 -->
+        <div class="section-title">🔬 Competencia Transversal - Tecnología e Investigación</div>
+
+        <table class="planificacion-table">
+            <thead>
+                <tr>
+                    <th colspan="6" style="text-align: center; background: linear-gradient(90deg, #244b5a 0%, #f7be00 100%);">
+                        <strong>Competencia 8: Utiliza la tecnología de su cultura y de otras culturas en la investigación</strong><br>
+                        <em>(Se pone en práctica en todas las lecciones)</em>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="6" class="contenido-cell">
+                        <strong style="color: #db6015;">8.1 Diferencia entre características cualitativas y cuantitativas en los procesos que observa</strong>
+                        <ul class="contenido-list-table" style="margin-top: 10px;">
+                            <li>Identificación de características cualitativas</li>
+                            <li>Utilización de recursos para características cuantitativas</li>
+                            <li>Relación entre aspectos cualitativos y cuantitativos</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" class="contenido-cell">
+                        <strong style="color: #db6015;">8.2 Utiliza eficientemente la tecnología en el proceso de experimentación</strong>
+                        <ul class="contenido-list-table" style="margin-top: 10px;">
+                            <li>Identificación de productos tecnológicos</li>
+                            <li>Descripción de recursos utilizados en experimentación</li>
+                            <li>Elaboración de tablas de medidas</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" class="contenido-cell">
+                        <strong style="color: #db6015;">8.3 Presenta en forma gráfica la información obtenida</strong>
+                        <ul class="contenido-list-table" style="margin-top: 10px;">
+                            <li>Utilización de modelos para ilustrar resultados</li>
+                            <li>Utilización de organizadores gráficos</li>
+                            <li>Ilustración gráfica de conclusiones</li>
+                            <li>Elaboración de rincones de aprendizaje</li>
+                            <li>Registro de información con formatos adecuados</li>
+                            <li>Interpretación de información</li>
+                            <li>Elaboración de generalizaciones</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ACTIVIDADES Y RÚBRICAS -->
+        <div class="page-break"></div>
+
+        <div class="section-title">📝 Organización de Actividades por Lección</div>
+
+        <!-- Lección 1 -->
+        <div class="actividades-section">
+            <div class="actividades-title">Lección 1: El origen de la vida</div>
+            <table class="actividades-table">
+                <thead>
+                    <tr>
+                        <th style="width: 35%;">Actividades de Aprendizaje</th>
+                        <th style="width: 45%;">Herramientas de Evaluación</th>
+                        <th style="width: 20%;">Valoración</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Guía didáctica con lecturas, videos y actividades interactivas</td>
+                        <td>Preguntas digitales interactivas</td>
+                        <td rowspan="8" class="puntaje-cell">4 puntos</td>
+                    </tr>
+                    <tr>
+                        <td>Lectura comprensiva</td>
+                        <td>Textos interactivos (Canva, Genially, Prezi)</td>
+                    </tr>
+                    <tr>
+                        <td>Foro de discusión virtual "Mis orígenes"</td>
+                        <td>Revisión del docente e interacción en comentarios</td>
+                    </tr>
+                    <tr>
+                        <td>Gimnasia cerebral - ejercicios de respiración</td>
+                        <td>Supervisión docente y conversación en reuniones virtuales</td>
+                    </tr>
+                    <tr>
+                        <td>Hoja de trabajo esquema "Conociendo a Charles Darwin"</td>
+                        <td>Revisión docente con retroalimentación digital (rúbrica de tareas)</td>
+                    </tr>
+                    <tr>
+                        <td>Preguntas interactivas (Genially y Wordwall)</td>
+                        <td>Revisión docente mediante observación</td>
+                    </tr>
+                    <tr>
+                        <td>Autoevaluación de aprendizaje (Genially)</td>
+                        <td>Revisión de evidencia virtual y retroalimentación en plataforma</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Lección 2 -->
+        <div class="actividades-section">
+            <div class="actividades-title">Lección 2: La célula</div>
+            <table class="actividades-table">
+                <thead>
+                    <tr>
+                        <th style="width: 35%;">Actividades de Aprendizaje</th>
+                        <th style="width: 45%;">Herramientas de Evaluación</th>
+                        <th style="width: 20%;">Valoración</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Guía didáctica con lecturas, videos y actividades interactivas</td>
+                        <td>Preguntas digitales interactivas</td>
+                        <td rowspan="7" class="puntaje-cell">4 puntos</td>
+                    </tr>
+                    <tr>
+                        <td>Foro de discusión virtual "Seres pluricelulares"</td>
+                        <td>Revisión docente e interacción en comentarios</td>
+                    </tr>
+                    <tr>
+                        <td>Realización del experimento "Cebolla"</td>
+                        <td>Revisión docente con retroalimentación digital (rúbrica de tareas)</td>
+                    </tr>
+                    <tr>
+                        <td>Gimnasia cerebral - ejercicios de coordinación</td>
+                        <td>Supervisión docente y conversación en reuniones virtuales</td>
+                    </tr>
+                    <tr>
+                        <td>Lectura comprensiva</td>
+                        <td>Textos interactivos (Canva, Genially, Prezi)</td>
+                    </tr>
+                    <tr>
+                        <td>Preguntas interactivas (Genially y Wordwall)</td>
+                        <td>Revisión docente mediante observación</td>
+                    </tr>
+                    <tr>
+                        <td>Autoevaluación (Genially)</td>
+                        <td>Revisión de evidencia virtual y retroalimentación</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Lección 6 -->
+        <div class="actividades-section">
+            <div class="actividades-title">Lección 6: Los sistemas del cuerpo humano</div>
+            <table class="actividades-table">
+                <thead>
+                    <tr>
+                        <th style="width: 35%;">Actividades de Aprendizaje</th>
+                        <th style="width: 45%;">Herramientas de Evaluación</th>
+                        <th style="width: 20%;">Valoración</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Guía didáctica con lecturas, videos y actividades interactivas</td>
+                        <td>Preguntas digitales interactivas</td>
+                        <td rowspan="8" class="puntaje-cell">4 puntos</td>
+                    </tr>
+                    <tr>
+                        <td>Lectura comprensiva</td>
+                        <td>Textos interactivos (Canva, Genially, Prezi)</td>
+                    </tr>
+                    <tr>
+                        <td>Gimnasia cerebral - musicograma</td>
+                        <td>Supervisión docente y conversación en reuniones virtuales</td>
+                    </tr>
+                    <tr>
+                        <td>Foro de discusión virtual "Nuestro pulso"</td>
+                        <td>Revisión docente e interacción en comentarios</td>
+                    </tr>
+                    <tr>
+                        <td>Taller sistema respiratorio - hoja de trabajo</td>
+                        <td>Revisión docente con retroalimentación digital (rúbrica de tareas)</td>
+                    </tr>
+                    <tr>
+                        <td>Preguntas interactivas (Genially y Wordwall)</td>
+                        <td>Revisión docente mediante observación</td>
+                    </tr>
+                    <tr>
+                        <td>Autoevaluación (Genially)</td>
+                        <td>Revisión de evidencia virtual y retroalimentación</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- RÚBRICAS -->
+        <div class="page-break"></div>
+
+        <div class="rubricas-section">
+            <div class="rubricas-header">
+                <h2>📊 RÚBRICAS DE EVALUACIÓN</h2>
+            </div>
+            <div class="rubricas-content">
+                <!-- Rúbrica 1 -->
+                <div class="rubrica">
+                    <div class="rubrica-title">Rúbrica para Calificar Tareas en Línea</div>
+                    <p style="padding: 15px 20px 0; margin-bottom: 15px; color: #666; font-weight: bold;">Puntaje Máximo: 4 puntos</p>
+                    <table class="rubrica-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 25%;">Criterio</th>
+                                <th style="width: 37.5%;">1 Punto</th>
+                                <th style="width: 37.5%;">0 Puntos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="criterio-name">Seguimiento de Instrucciones</td>
+                                <td class="one-point">La tarea sigue todas las instrucciones indicadas (formato, contenido, fecha de entrega, etc.).</td>
+                                <td class="zero-point">La tarea no cumple con las instrucciones indicadas o las sigue de manera incompleta.</td>
+                            </tr>
+                            <tr>
+                                <td class="criterio-name">Claridad del Tema</td>
+                                <td class="one-point">La información presentada es clara, organizada y fácil de entender.</td>
+                                <td class="zero-point">La información es confusa, desorganizada o difícil de entender.</td>
+                            </tr>
+                            <tr>
+                                <td class="criterio-name">Uso de Recursos Digitales</td>
+                                <td class="one-point">La tarea utiliza de forma adecuada herramientas digitales relevantes (imágenes, videos, presentaciones, etc.).</td>
+                                <td class="zero-point">No se utiliza ningún recurso digital, o los recursos utilizados no son apropiados o relevantes.</td>
+                            </tr>
+                            <tr>
+                                <td class="criterio-name">Originalidad y Creatividad</td>
+                                <td class="one-point">La tarea muestra un enfoque original o creativo, con un esfuerzo evidente para personalizar el trabajo.</td>
+                                <td class="zero-point">La tarea carece de originalidad, es repetitiva o parece hecha con poco esfuerzo.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Rúbrica 2 -->
+                <div class="rubrica">
+                    <div class="rubrica-title">Rúbrica para Calificar Tareas Escritas o Hechas a Mano</div>
+                    <p style="padding: 15px 20px 0; margin-bottom: 15px; color: #666; font-weight: bold;">Puntaje Máximo: 4 puntos</p>
+                    <table class="rubrica-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 25%;">Criterio</th>
+                                <th style="width: 37.5%;">1 Punto</th>
+                                <th style="width: 37.5%;">0 Puntos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="criterio-name">Seguimiento de Instrucciones</td>
+                                <td class="one-point">La tarea cumple con todas las instrucciones dadas (contenido, formato, y fecha de entrega).</td>
+                                <td class="zero-point">La tarea no cumple con las instrucciones dadas o lo hace de forma parcial.</td>
+                            </tr>
+                            <tr>
+                                <td class="criterio-name">Presentación y Legibilidad</td>
+                                <td class="one-point">El trabajo es limpio, ordenado y fácil de leer (caligrafía clara, sin tachaduras excesivas).</td>
+                                <td class="zero-point">El trabajo está desordenado, difícil de leer o con múltiples errores de presentación.</td>
+                            </tr>
+                            <tr>
+                                <td class="criterio-name">Claridad y Desarrollo del Tema</td>
+                                <td class="one-point">La tarea aborda el tema de manera clara, lógica y completa.</td>
+                                <td class="zero-point">La tarea es confusa, incompleta o no sigue una lógica clara en el desarrollo del tema.</td>
+                            </tr>
+                            <tr>
+                                <td class="criterio-name">Calidad de la Fotografía</td>
+                                <td class="one-point">Las fotos subidas son nítidas, bien iluminadas y permiten apreciar claramente el contenido del trabajo.</td>
+                                <td class="zero-point">Las fotos son borrosas, mal iluminadas o no permiten ver claramente el contenido del trabajo.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Rúbrica 3 -->
+                <div class="rubrica">
+                    <div class="rubrica-title">Rúbrica para Calificar Videos, Podcasts y Presentaciones Digitales</div>
+                    <p style="padding: 15px 20px 0; margin-bottom: 15px; color: #666; font-weight: bold;">Puntaje Máximo: 4 puntos</p>
+                    <table class="rubrica-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 25%;">Criterio</th>
+                                <th style="width: 37.5%;">1 Punto</th>
+                                <th style="width: 37.5%;">0 Puntos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="criterio-name">Seguimiento de Instrucciones</td>
+                                <td class="one-point">El trabajo cumple con todas las instrucciones dadas (duración, formato, contenido requerido, etc.).</td>
+                                <td class="zero-point">El trabajo no cumple con las instrucciones dadas o lo hace de forma parcial.</td>
+                            </tr>
+                            <tr>
+                                <td class="criterio-name">Claridad y Organización</td>
+                                <td class="one-point">El contenido es claro, está bien organizado y sigue una estructura lógica (introducción, desarrollo, conclusión).</td>
+                                <td class="zero-point">El contenido es confuso, desorganizado o no sigue una estructura clara.</td>
+                            </tr>
+                            <tr>
+                                <td class="criterio-name">Uso de Recursos Digitales y Técnicos</td>
+                                <td class="one-point">El trabajo utiliza herramientas técnicas adecuadas (edición, diseño, música, efectos, etc.) que enriquecen el contenido.</td>
+                                <td class="zero-point">No se utilizan herramientas técnicas adecuadas o su uso no contribuye a mejorar el trabajo.</td>
+                            </tr>
+                            <tr>
+                                <td class="criterio-name">Creatividad y Calidad Visual/Auditiva</td>
+                                <td class="one-point">El trabajo es original, creativo y tiene buena calidad de audio, video o diseño (sin ruido, imágenes nítidas, etc.).</td>
+                                <td class="zero-point">El trabajo carece de originalidad, tiene problemas de calidad en el audio, video o diseño, o parece hecho sin cuidado.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Planificación de Aprendizajes - Colegio Escolaris Internacional</p>
+        <p>Ciencias Naturales y Tecnología | 4° Primaria</p>
+        <p>Documento Digitalizado - © 2024</p>
+    </footer>
+</body>
+</html>
